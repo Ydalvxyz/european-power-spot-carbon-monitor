@@ -7,22 +7,17 @@
       "title": "Data Sources",
       "type": "array",
       "description": "Which official European power & carbon intensity feeds to query.",
-      "items": {
-        "type": "string"
-      },
       "default": [
         "energy-charts-spot-prices",
         "energy-charts-renewable-forecast",
         "uk-grid-carbon-intensity"
-      ]
+      ],
+      "editor": "stringList"
     },
     "biddingZones": {
       "title": "European Bidding Zones (Spot Prices)",
       "type": "array",
       "description": "EPEX/ENTSO-E bidding zones for day-ahead EUR/MWh spot prices (e.g., DE-LU, FR, NL, BE, AT, CH, ES, PL, DK1, SE3, NO1).",
-      "items": {
-        "type": "string"
-      },
       "default": [
         "DE-LU",
         "FR",
@@ -35,9 +30,6 @@
       "title": "Countries for Renewable Share Forecast",
       "type": "array",
       "description": "Lowercase ISO-2 country codes for Fraunhofer ISE renewable share forecasts (e.g., de, fr, nl, es).",
-      "items": {
-        "type": "string"
-      },
       "default": [
         "de",
         "fr"
@@ -48,7 +40,8 @@
       "title": "Only Negative Spot Price Intervals",
       "type": "boolean",
       "description": "When true, keeps only negative-price (< 0 EUR/MWh) spot price intervals (useful for BESS/industrial arbitrage alerts).",
-      "default": false
+      "default": false,
+      "editor": "checkbox"
     },
     "maxItems": {
       "title": "Max Total Records",
@@ -56,7 +49,8 @@
       "description": "Maximum total interval records to emit across all sources.",
       "default": 60,
       "minimum": 1,
-      "maximum": 1000
+      "maximum": 1000,
+      "editor": "number"
     },
     "maxItemsPerSource": {
       "title": "Max Records Per Source",
@@ -64,7 +58,8 @@
       "description": "Maximum interval records to emit per source.",
       "default": 25,
       "minimum": 1,
-      "maximum": 300
+      "maximum": 300,
+      "editor": "number"
     }
   }
 }
