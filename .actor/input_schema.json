@@ -1,0 +1,75 @@
+{
+  "title": "European Power Spot Prices & Grid Carbon Intensity Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Data Sources",
+      "type": "array",
+      "description": "Which official European power & carbon intensity feeds to query.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "energy-charts-spot-prices",
+          "energy-charts-renewable-forecast",
+          "uk-grid-carbon-intensity"
+        ]
+      },
+      "default": [
+        "energy-charts-spot-prices",
+        "energy-charts-renewable-forecast",
+        "uk-grid-carbon-intensity"
+      ]
+    },
+    "biddingZones": {
+      "title": "European Bidding Zones (Spot Prices)",
+      "type": "array",
+      "description": "EPEX/ENTSO-E bidding zones for day-ahead EUR/MWh spot prices (e.g., DE-LU, FR, NL, BE, AT, CH, ES, PL, DK1, SE3, NO1).",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "DE-LU",
+        "FR",
+        "NL",
+        "AT"
+      ],
+      "editor": "stringList"
+    },
+    "renewableCountries": {
+      "title": "Countries for Renewable Share Forecast",
+      "type": "array",
+      "description": "Lowercase ISO-2 country codes for Fraunhofer ISE renewable share forecasts (e.g., de, fr, nl, es).",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "de",
+        "fr"
+      ],
+      "editor": "stringList"
+    },
+    "onlyNegativePrices": {
+      "title": "Only Negative Spot Price Intervals",
+      "type": "boolean",
+      "description": "When true, keeps only negative-price (< 0 EUR/MWh) spot price intervals (useful for BESS/industrial arbitrage alerts).",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Max Total Records",
+      "type": "integer",
+      "description": "Maximum total interval records to emit across all sources.",
+      "default": 60,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "maxItemsPerSource": {
+      "title": "Max Records Per Source",
+      "type": "integer",
+      "description": "Maximum interval records to emit per source.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 300
+    }
+  }
+}

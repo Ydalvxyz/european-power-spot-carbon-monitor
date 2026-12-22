@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "european-power-spot-carbon-monitor",
+  "title": "European Power Spot Prices & Grid Carbon Intensity Monitor",
+  "description": "Real-time and day-ahead European electricity spot prices (EUR/MWh), renewable generation share forecasts (Fraunhofer ISE Energy-Charts across DE-LU, FR, NL, BE, AT, CH, ES, PL, DK1, SE3, NO1), and UK National Grid ESO half-hourly carbon intensity (gCO2/kWh) for energy-intensive B2B load shifting, BESS/EV optimization, and Scope 2 carbon accounting.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "ts-start",
+    "generatedBy": "Grok Bot"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

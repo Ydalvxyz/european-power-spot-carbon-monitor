@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "European Power Spot Prices & Grid Carbon Intensity Output",
+  "description": "Normalized European electricity spot prices, renewable forecasts, and UK grid carbon intensity intervals.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Power & Carbon Intervals Dataset",
+      "description": "Dataset containing normalized EUR/MWh spot prices, renewable share %, and gCO2/kWh carbon intensity intervals.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of per-source counts, min/max/avg prices, negative-price counts, and errors.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

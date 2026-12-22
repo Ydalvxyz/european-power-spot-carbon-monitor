@@ -1,0 +1,179 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": true,
+    "required": [
+      "recordId",
+      "source",
+      "region",
+      "metricType",
+      "intervalStart",
+      "unit",
+      "url",
+      "scrapedAt"
+    ],
+    "properties": {
+      "recordId": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string",
+        "enum": [
+          "energy-charts-spot-prices",
+          "energy-charts-renewable-forecast",
+          "uk-grid-carbon-intensity"
+        ]
+      },
+      "region": {
+        "type": "string"
+      },
+      "metricType": {
+        "type": "string",
+        "enum": [
+          "day_ahead_spot_price",
+          "renewable_share_forecast",
+          "grid_carbon_intensity"
+        ]
+      },
+      "intervalStart": {
+        "type": "string"
+      },
+      "intervalEnd": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "priceEurMwh": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "isNegativePrice": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "renewableSharePct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "solarSharePct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "windOnshoreSharePct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "windOffshoreSharePct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "carbonIntensityForecast": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "carbonIntensityActual": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "carbonIntensityIndex": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "unit": {
+        "type": "string"
+      },
+      "licenseInfo": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": "string"
+      },
+      "scrapedAt": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Power & Carbon Feed",
+      "transformation": {
+        "fields": [
+          "region",
+          "metricType",
+          "intervalStart",
+          "priceEurMwh",
+          "renewableSharePct",
+          "carbonIntensityActual",
+          "carbonIntensityForecast",
+          "carbonIntensityIndex",
+          "unit"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "region": {
+            "label": "Zone / Region",
+            "format": "text"
+          },
+          "metricType": {
+            "label": "Metric",
+            "format": "text"
+          },
+          "intervalStart": {
+            "label": "Interval (UTC)",
+            "format": "date"
+          },
+          "priceEurMwh": {
+            "label": "EUR/MWh",
+            "format": "number"
+          },
+          "renewableSharePct": {
+            "label": "Renewables %",
+            "format": "number"
+          },
+          "carbonIntensityActual": {
+            "label": "Actual gCO2/kWh",
+            "format": "number"
+          },
+          "carbonIntensityForecast": {
+            "label": "Forecast gCO2/kWh",
+            "format": "number"
+          },
+          "carbonIntensityIndex": {
+            "label": "Carbon Index",
+            "format": "text"
+          },
+          "unit": {
+            "label": "Unit",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}
