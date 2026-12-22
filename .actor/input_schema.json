@@ -8,12 +8,7 @@
       "type": "array",
       "description": "Which official European power & carbon intensity feeds to query.",
       "items": {
-        "type": "string",
-        "enum": [
-          "energy-charts-spot-prices",
-          "energy-charts-renewable-forecast",
-          "uk-grid-carbon-intensity"
-        ]
+        "type": "string"
       },
       "default": [
         "energy-charts-spot-prices",
